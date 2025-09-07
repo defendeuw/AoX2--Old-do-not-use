@@ -14,8 +14,8 @@ namespace AoXClient.UI.Forms
             Text = "AoX2 Client (Shell)";
             Width = 800;
             Height = 600;
+            StartPosition = FormStartPosition.CenterScreen;
 
-            // Left nav bar
             navPanel = new FlowLayoutPanel
             {
                 Dock = DockStyle.Left,
@@ -24,20 +24,17 @@ namespace AoXClient.UI.Forms
                 WrapContents = false
             };
 
-            // Main content
-            contentPanel = new Panel { Dock = DockStyle.Fill };
+            contentPanel = new Panel { Dock = DockStyle.Fill, BackColor = System.Drawing.Color.White };
 
             Controls.Add(contentPanel);
             Controls.Add(navPanel);
 
-            // Add nav buttons
             AddNavButton("Home", new HomePanel());
             AddNavButton("Connect", new ConnectPanel());
             AddNavButton("Presence", new PresencePanel());
             AddNavButton("Profile", new ProfilePanel());
             AddNavButton("Settings", new SettingsPanel());
 
-            // Show Home by default
             ShowPanel(new HomePanel());
         }
 

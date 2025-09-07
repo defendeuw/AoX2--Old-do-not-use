@@ -3,7 +3,6 @@ package presence
 import (
 "encoding/json"
 "io"
-"log"
 "net/http"
 "strconv"
 "strings"
@@ -111,3 +110,4 @@ w.Header().Set("Content-Length", strconv.Itoa(len(b)))
 w.WriteHeader(code)
 _, _ = w.Write(b)
 }
+

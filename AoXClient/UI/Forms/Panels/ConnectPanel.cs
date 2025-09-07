@@ -6,7 +6,11 @@ namespace AoXClient.UI.Forms.Panels
     {
         public ConnectPanel()
         {
-            Controls.Add(new Label { Text = ""Connect Panel"", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleCenter });
+            Controls.Add(new Label {
+                Text = "Connect Panel",
+                Dock = DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+            });
         }
     }
 }

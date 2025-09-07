@@ -6,7 +6,11 @@ namespace AoXClient.UI.Forms.Panels
     {
         public SettingsPanel()
         {
-            Controls.Add(new Label { Text = ""Settings Panel"", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleCenter });
+            Controls.Add(new Label {
+                Text = "Settings Panel",
+                Dock = DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+            });
         }
     }
 }

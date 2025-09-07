@@ -6,7 +6,11 @@ namespace AoXClient.UI.Forms.Panels
     {
         public HomePanel()
         {
-            Controls.Add(new Label { Text = ""Home Panel"", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleCenter });
+            Controls.Add(new Label {
+                Text = "Home Panel",
+                Dock = DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+            });
         }
     }
 }

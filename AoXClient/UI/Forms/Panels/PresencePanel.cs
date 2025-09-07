@@ -6,7 +6,11 @@ namespace AoXClient.UI.Forms.Panels
     {
         public PresencePanel()
         {
-            Controls.Add(new Label { Text = ""Presence Panel"", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleCenter });
+            Controls.Add(new Label {
+                Text = "Presence Panel",
+                Dock = DockStyle.Fill,
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+            });
         }
     }
 }

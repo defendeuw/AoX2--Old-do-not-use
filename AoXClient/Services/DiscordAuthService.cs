@@ -1,7 +1,8 @@
 using System;
-using System.IO;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net;
 using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -9,54 +10,85 @@ namespace AoXClient.Services
 {
     public class DiscordAuthService
     {
+        private readonly HttpClient _http = new HttpClient();
         private const string ClientId = "1410748499519209512";
         private const string ClientSecret = "WUWgMQ_hqh8ykh7IMkhVk3pXE_QsnJk3";
-        private const string RedirectUri = "https://aox.217-154-63-61.nip.io/auth/discord/callback";
-        private const string TokenFile = "discord_tokens.json";
+        private const string RedirectUri = "http://localhost:5005/callback";
+        private const string TokenUrl = "https://discord.com/api/oauth2/token";
+        private const string UserUrl = "https://discord.com/api/users/@me";
 
-        private readonly HttpClient _http = new HttpClient();
+        public string AccessToken { get; private set; }
+        public string RefreshToken { get; private set; }
+        public string Username { get; private set; }
+        public string AvatarUrl { get; private set; }
 
-        public async Task<string> ExchangeCodeAsync(string code)
+        public async Task<bool> LoginAsync()
         {
-            var content = new FormUrlEncodedContent(new[]
+            string authUrl =
+                $"https://discord.com/oauth2/authorize?client_id={ClientId}" +
+                $"&redirect_uri={Uri.EscapeDataString(RedirectUri)}" +
+                $"&response_type=code&scope=identify%20email";
+
+            Process.Start(new ProcessStartInfo(authUrl) { UseShellExecute = true });
+
+            var listener = new HttpListener();
+            listener.Prefixes.Add("http://localhost:5005/callback/");
+            listener.Start();
+
+            var ctx = await listener.GetContextAsync();
+            string code = ctx.Request.QueryString["code"];
+
+            var responseString = "<html><body>✅ You may now close this window.</body></html>";
+            byte[] buffer = System.Text.Encoding.UTF8.GetBytes(responseString);
+            ctx.Response.ContentLength64 = buffer.Length;
+            await ctx.Response.OutputStream.WriteAsync(buffer, 0, buffer.Length);
+            ctx.Response.OutputStream.Close();
+            listener.Stop();
+
+            if (string.IsNullOrEmpty(code)) return false;
+
+            var tokenRequest = new FormUrlEncodedContent(new[]
             {
                 new KeyValuePair<string,string>("client_id", ClientId),
                 new KeyValuePair<string,string>("client_secret", ClientSecret),
                 new KeyValuePair<string,string>("grant_type", "authorization_code"),
                 new KeyValuePair<string,string>("code", code),
-                new KeyValuePair<string,string>("redirect_uri", RedirectUri),
+                new KeyValuePair<string,string>("redirect_uri", RedirectUri)
             });
 
-            var response = await _http.PostAsync("https://discord.com/api/oauth2/token", content);
-            var json = await response.Content.ReadAsStringAsync();
+            var tokenResponse = await _http.PostAsync(TokenUrl, tokenRequest);
+            var tokenJson = JsonDocument.Parse(await tokenResponse.Content.ReadAsStringAsync());
 
-            File.WriteAllText(TokenFile, json);
-            return json;
+            if (!tokenResponse.IsSuccessStatusCode) return false;
+
+            AccessToken = tokenJson.RootElement.GetProperty("access_token").GetString();
+            RefreshToken = tokenJson.RootElement.GetProperty("refresh_token").GetString();
+
+            return await LoadUserInfoAsync();
         }
 
-        public async Task<string> RefreshAsync(string refreshToken)
+        public async Task<bool> LoadUserInfoAsync()
         {
-            var content = new FormUrlEncodedContent(new[]
-            {
-                new KeyValuePair<string,string>("client_id", ClientId),
-                new KeyValuePair<string,string>("client_secret", ClientSecret),
-                new KeyValuePair<string,string>("grant_type", "refresh_token"),
-                new KeyValuePair<string,string>("refresh_token", refreshToken),
-            });
+            _http.DefaultRequestHeaders.Clear();
+            _http.DefaultRequestHeaders.Add("Authorization", $"Bearer {AccessToken}");
+            var userResponse = await _http.GetStringAsync(UserUrl);
+            var userJson = JsonDocument.Parse(userResponse).RootElement;
 
-            var response = await _http.PostAsync("https://discord.com/api/oauth2/token", content);
-            var json = await response.Content.ReadAsStringAsync();
+            Username = userJson.GetProperty("username").GetString();
+            string avatar = userJson.GetProperty("avatar").GetString();
+            string userId = userJson.GetProperty("id").GetString();
 
-            File.WriteAllText(TokenFile, json);
-            return json;
+            AvatarUrl = $"https://cdn.discordapp.com/avatars/{userId}/{avatar}.png";
+
+            return true;
         }
 
-        public async Task<string> GetUserAsync(string accessToken)
+        public void Logout()
         {
-            _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-            var json = await _http.GetStringAsync("https://discord.com/api/users/@me");
-            File.WriteAllText("discord_user.json", json);
-            return json;
+            AccessToken = null;
+            RefreshToken = null;
+            Username = null;
+            AvatarUrl = null;
         }
     }
 }

@@ -22,13 +22,9 @@ namespace AoXClient.UI.Forms.Panels
             loginButton.Click += async (s, e) =>
             {
                 if (await _auth.LoginAsync())
-                {
                     UpdateUI();
-                }
                 else
-                {
                     MessageBox.Show("Login failed.");
-                }
             };
 
             logoutButton.Click += (s, e) =>
@@ -41,6 +37,13 @@ namespace AoXClient.UI.Forms.Panels
             Controls.Add(userLabel);
             Controls.Add(logoutButton);
             Controls.Add(loginButton);
+
+            // Auto-restore session
+            Load += async (s, e) =>
+            {
+                if (await _auth.TryLoadSessionAsync())
+                    UpdateUI();
+            };
         }
 
         private void UpdateUI()

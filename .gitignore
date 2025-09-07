@@ -1,9 +1,4 @@
 bin/
-obj/
-*.user
-*.suo
-*.bak
-*.orig
-*.tmp
+*.exe
+*.log
 .vscode/
-*.nupkg

@@ -1,0 +1,16 @@
+[Unit]
+Description=AoX Hub (HTTP presence + future QUIC)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/aox-hub
+Environment=LISTEN_API=127.0.0.1:8086
+Environment=PRESENCE_TTL=180
+Environment=VPN_DB=/etc/aox-vpn/peers.tsv
+Restart=on-failure
+User=root
+Group=root
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

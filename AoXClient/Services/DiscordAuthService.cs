@@ -2,11 +2,9 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
-using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Collections.Generic;
-using System.Windows.Forms;
 
 namespace AoXClient.Services
 {
@@ -26,18 +24,12 @@ namespace AoXClient.Services
 
         public async Task<bool> LoginAsync()
         {
-            if (File.Exists(TokenFile))
-            {
-                var json = File.ReadAllText(TokenFile);
-                var doc = JsonDocument.Parse(json);
-                _accessToken = doc.RootElement.GetProperty("access_token").GetString();
-                return await LoadUser();
-            }
-
+            // always open browser
             string url = $"https://discord.com/oauth2/authorize?client_id={ClientId}&redirect_uri={Uri.EscapeDataString(RedirectUri)}&response_type=code&scope=identify";
             Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
 
-            string code = PromptForCode();
+            Console.WriteLine("Paste the code (?code=...) here and press Enter:");
+            string code = Console.ReadLine();
             if (string.IsNullOrEmpty(code)) return false;
 
             var body = new Dictionary<string, string>
@@ -55,45 +47,10 @@ namespace AoXClient.Services
             var tokenJson = await response.Content.ReadAsStringAsync();
             File.WriteAllText(TokenFile, tokenJson);
 
-            var doc2 = JsonDocument.Parse(tokenJson);
-            _accessToken = doc2.RootElement.GetProperty("access_token").GetString();
+            var doc = JsonDocument.Parse(tokenJson);
+            _accessToken = doc.RootElement.GetProperty("access_token").GetString();
 
             return await LoadUser();
-        }
-
-        private string PromptForCode()
-        {
-            string code = "";
-            InputBox("Paste the ?code= from the browser URL:", "Discord Login", ref code);
-            return code;
-        }
-
-        private static DialogResult InputBox(string text, string caption, ref string value)
-        {
-            Form form = new Form();
-            Label label = new Label();
-            TextBox textBox = new TextBox();
-            Button buttonOk = new Button();
-
-            form.Text = caption;
-            label.Text = text;
-            textBox.Text = value;
-
-            buttonOk.Text = "OK";
-            buttonOk.DialogResult = DialogResult.OK;
-
-            label.SetBounds(9, 20, 372, 13);
-            textBox.SetBounds(12, 36, 372, 20);
-            buttonOk.SetBounds(310, 72, 75, 23);
-
-            label.AutoSize = true;
-            form.ClientSize = new System.Drawing.Size(396, 107);
-            form.Controls.AddRange(new Control[] { label, textBox, buttonOk });
-            form.AcceptButton = buttonOk;
-
-            DialogResult dialogResult = form.ShowDialog();
-            value = textBox.Text;
-            return dialogResult;
         }
 
         public async Task<bool> LoadUser()
@@ -107,7 +64,6 @@ namespace AoXClient.Services
 
             var json = await response.Content.ReadAsStringAsync();
             _user = JsonDocument.Parse(json).RootElement;
-
             return true;
         }
 

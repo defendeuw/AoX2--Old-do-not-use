@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System.Windows.Forms;
 
 namespace AoXClient.Services
 {
@@ -16,22 +17,42 @@ namespace AoXClient.Services
         private readonly HttpClient _http = new HttpClient();
         private const string ClientId = "1410748499519209512";
         private const string ClientSecret = "WUWgMQ_hqh8ykh7IMkhVk3pXE_QsnJk3";
-        private const string RedirectUri = "https://aox.217-154-63-61.nip.io/auth/discord/callback";
+        private const string RedirectUri = "https://localhost/callback"; // dummy
         private const string TokenFile = "discord_tokens.json";
 
         private string _accessToken;
+        private string _refreshToken;
         private JsonElement _user;
 
         public async Task<bool> LoginAsync()
         {
-            // always open browser
+            if (File.Exists(TokenFile))
+            {
+                try
+                {
+                    var json = File.ReadAllText(TokenFile);
+                    var doc = JsonDocument.Parse(json);
+                    _accessToken = doc.RootElement.GetProperty("access_token").GetString();
+                    _refreshToken = doc.RootElement.GetProperty("refresh_token").GetString();
+                    return await LoadUser();
+                }
+                catch { }
+            }
+
+            // Browser login
             string url = $"https://discord.com/oauth2/authorize?client_id={ClientId}&redirect_uri={Uri.EscapeDataString(RedirectUri)}&response_type=code&scope=identify";
             Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
 
-            Console.WriteLine("Paste the code (?code=...) here and press Enter:");
+            MessageBox.Show("After authorizing, copy the ?code=... from the browser URL and paste it here.", "Discord Login");
+            Console.Write("Paste code: ");
             string code = Console.ReadLine();
             if (string.IsNullOrEmpty(code)) return false;
 
+            return await ExchangeCode(code);
+        }
+
+        private async Task<bool> ExchangeCode(string code)
+        {
             var body = new Dictionary<string, string>
             {
                 {"client_id", ClientId},
@@ -49,6 +70,32 @@ namespace AoXClient.Services
 
             var doc = JsonDocument.Parse(tokenJson);
             _accessToken = doc.RootElement.GetProperty("access_token").GetString();
+            _refreshToken = doc.RootElement.GetProperty("refresh_token").GetString();
+
+            return await LoadUser();
+        }
+
+        public async Task<bool> RefreshAsync()
+        {
+            if (string.IsNullOrEmpty(_refreshToken)) return false;
+
+            var body = new Dictionary<string, string>
+            {
+                {"client_id", ClientId},
+                {"client_secret", ClientSecret},
+                {"grant_type", "refresh_token"},
+                {"refresh_token", _refreshToken}
+            };
+
+            var response = await _http.PostAsync("https://discord.com/api/oauth2/token", new FormUrlEncodedContent(body));
+            if (!response.IsSuccessStatusCode) return false;
+
+            var tokenJson = await response.Content.ReadAsStringAsync();
+            File.WriteAllText(TokenFile, tokenJson);
+
+            var doc = JsonDocument.Parse(tokenJson);
+            _accessToken = doc.RootElement.GetProperty("access_token").GetString();
+            _refreshToken = doc.RootElement.GetProperty("refresh_token").GetString();
 
             return await LoadUser();
         }
@@ -60,6 +107,10 @@ namespace AoXClient.Services
             _http.DefaultRequestHeaders.Add("Authorization", $"Bearer {_accessToken}");
 
             var response = await _http.GetAsync("https://discord.com/api/users/@me");
+            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            {
+                return await RefreshAsync();
+            }
             if (!response.IsSuccessStatusCode) return false;
 
             var json = await response.Content.ReadAsStringAsync();
@@ -88,6 +139,7 @@ namespace AoXClient.Services
         public void Logout()
         {
             _accessToken = null;
+            _refreshToken = null;
             _user = default;
             if (File.Exists(TokenFile)) File.Delete(TokenFile);
         }

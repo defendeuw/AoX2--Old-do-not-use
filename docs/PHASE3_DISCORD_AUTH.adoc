@@ -1,0 +1,56 @@
+= Phase 3 — Discord Login (PKCE + Loopback)
+:toc:
+:icons: font
+
+== Summary
+WinForms client logs in with Discord using PKCE + localhost loopback. A paste-code fallback
+is provided. Tokens persist to %APPDATA%\AoX2\discord_tokens.json and are refreshed on 401.
+
+== Files
+* AoXClient/Services/AuthConfig.cs
+* AoXClient/Services/DiscordAuthService.cs
+* AoXClient/Services/LocalCallbackServer.cs
+* AoXClient/UI/Forms/Panels/ConnectPanel.cs
+* AoXClient/appsettings.local.json (local-only; ignored)
+
+== Local config
+Create `AoXClient/appsettings.local.json`:
+[source,json]
+----
+{
+  "ClientId": "<DISCORD_CLIENT_ID>",
+  "ClientSecret": "",
+  "RedirectUri": "http://127.0.0.1:48115/callback"
+}
+----
+
+Alternatively set env vars (User scope):
+[source,powershell]
+----
+[Environment]::SetEnvironmentVariable('DISCORD_CLIENT_ID','<id>','User')
+[Environment]::SetEnvironmentVariable('DISCORD_REDIRECT_URI','http://127.0.0.1:48115/callback','User')
+----
+
+== Discord Developer Portal
+Add this exact redirect (no trailing slash) in *OAuth2 → Redirects*:
+`http://127.0.0.1:48115/callback`
+
+== Loopback listener (first run requires Admin)
+[source,powershell]
+----
+netsh http delete urlacl url=http://127.0.0.1:48115/callback/ 2>$null
+netsh http add urlacl    url=http://127.0.0.1:48115/callback/ user="$env:USERNAME" listen=yes
+----
+
+== UX
+* Login opens browser; loopback captures `?code=` and shows “login complete”.
+* Fallback: paste full callback URL or just the `code` and Submit.
+* Logout clears tokens; restart loads tokens and shows profile.
+
+== Troubleshooting
+* “Discord OAuth config missing”: set env vars or provide `appsettings.local.json` (it’s copied to output).
+* 503 on callback: re-run the URLACL lines above.
+* Invalid redirect_uri: ensure the exact loopback URL is registered.
+
+== Security
+No client secrets committed. Desktop login uses PKCE. `ClientSecret` may be blank for public clients.

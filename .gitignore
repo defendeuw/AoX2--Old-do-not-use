@@ -7,3 +7,9 @@ obj/
 *.tmp
 .vscode/
 *.nupkg
+
+# Local app settings (secrets)
+AoXClient/appsettings.local.json
+
+# Local OAuth tokens (legacy location)
+discord_tokens.json

@@ -1,3 +1,4 @@
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using AoXClient.Services;
@@ -6,61 +7,56 @@ namespace AoXClient.UI.Forms.Panels
 {
     public class ConnectPanel : Panel
     {
-        private readonly DiscordAuthService _auth = new DiscordAuthService();
         private Button loginButton;
         private Button logoutButton;
-        private Label userLabel;
         private PictureBox avatarBox;
+        private Label nameLabel;
 
         public ConnectPanel()
         {
+            Dock = DockStyle.Fill;
+
             loginButton = new Button { Text = "Login with Discord", Dock = DockStyle.Top, Height = 40 };
             logoutButton = new Button { Text = "Logout", Dock = DockStyle.Top, Height = 40, Visible = false };
-            userLabel = new Label { Dock = DockStyle.Top, Height = 30, TextAlign = ContentAlignment.MiddleCenter };
-            avatarBox = new PictureBox { Dock = DockStyle.Top, Height = 100, SizeMode = PictureBoxSizeMode.Zoom };
+            avatarBox = new PictureBox { Size = new Size(64, 64), Dock = DockStyle.Top, SizeMode = PictureBoxSizeMode.Zoom };
+            nameLabel = new Label { Dock = DockStyle.Top, Height = 30, TextAlign = ContentAlignment.MiddleCenter };
 
             loginButton.Click += async (s, e) =>
             {
-                if (await _auth.LoginAsync())
-                    UpdateUI();
-                else
-                    MessageBox.Show("Login failed.");
+                await DiscordAuthService.Instance.LoginAsync();
+                LoadUser();
             };
 
             logoutButton.Click += (s, e) =>
             {
-                _auth.Logout();
-                UpdateUI();
+                DiscordAuthService.Instance.Logout();
+                LoadUser();
             };
 
+            Controls.Add(nameLabel);
             Controls.Add(avatarBox);
-            Controls.Add(userLabel);
             Controls.Add(logoutButton);
             Controls.Add(loginButton);
 
-            // Auto-restore session
-            Load += async (s, e) =>
-            {
-                if (await _auth.TryLoadSessionAsync())
-                    UpdateUI();
-            };
+            LoadUser();
         }
 
-        private void UpdateUI()
+        private async void LoadUser()
         {
-            if (!string.IsNullOrEmpty(_auth.Username))
+            var user = await DiscordAuthService.Instance.GetUserAsync();
+            if (user != null)
             {
-                userLabel.Text = $"👤 {_auth.Username}";
-                avatarBox.LoadAsync(_auth.AvatarUrl);
                 loginButton.Visible = false;
                 logoutButton.Visible = true;
+                nameLabel.Text = user.username;
+                avatarBox.ImageLocation = user.avatar_url;
             }
             else
             {
-                userLabel.Text = "";
-                avatarBox.Image = null;
                 loginButton.Visible = true;
                 logoutButton.Visible = false;
+                nameLabel.Text = "Not logged in";
+                avatarBox.Image = null;
             }
         }
     }

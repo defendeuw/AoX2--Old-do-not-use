@@ -1,149 +1,71 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
-using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace AoXClient.Services
 {
+    public class DiscordUser
+    {
+        public string id { get; set; }
+        public string username { get; set; }
+        public string avatar { get; set; }
+
+        public string avatar_url =>
+            !string.IsNullOrEmpty(avatar)
+                ? $"https://cdn.discordapp.com/avatars/{id}/{avatar}.png"
+                : null;
+    }
+
     public class DiscordAuthService
     {
-        private readonly HttpClient _http = new HttpClient();
-        private const string ClientId = "1410748499519209512";
-        private const string ClientSecret = "WUWgMQ_hqh8ykh7IMkhVk3pXE_QsnJk3";
-        private const string RedirectUri = "http://localhost:5005/callback";
-        private const string TokenUrl = "https://discord.com/api/oauth2/token";
-        private const string UserUrl = "https://discord.com/api/users/@me";
-        private const string TokenFile = "discord_tokens.json";
+        private static readonly Lazy<DiscordAuthService> _instance =
+            new Lazy<DiscordAuthService>(() => new DiscordAuthService());
+        public static DiscordAuthService Instance => _instance.Value;
 
-        public string AccessToken { get; private set; }
-        public string RefreshToken { get; private set; }
-        public string Username { get; private set; }
-        public string AvatarUrl { get; private set; }
+        private readonly HttpClient _http = new HttpClient();
+        private const string TokenFile = "discord_tokens.json";
+        private string _accessToken;
+
+        private DiscordAuthService() { }
 
         public async Task<bool> LoginAsync()
         {
-            string authUrl =
-                $"https://discord.com/oauth2/authorize?client_id={ClientId}" +
-                $"&redirect_uri={Uri.EscapeDataString(RedirectUri)}" +
-                $"&response_type=code&scope=identify%20email";
+            // For now, assume token already exists in file
+            if (!File.Exists(TokenFile))
+                return false;
 
-            Process.Start(new ProcessStartInfo(authUrl) { UseShellExecute = true });
-
-            var listener = new HttpListener();
-            listener.Prefixes.Add("http://localhost:5005/callback/");
-            listener.Start();
-
-            var ctx = await listener.GetContextAsync();
-            string code = ctx.Request.QueryString["code"];
-
-            var responseString = "<html><body>✅ You may now close this window.</body></html>";
-            byte[] buffer = System.Text.Encoding.UTF8.GetBytes(responseString);
-            ctx.Response.ContentLength64 = buffer.Length;
-            await ctx.Response.OutputStream.WriteAsync(buffer, 0, buffer.Length);
-            ctx.Response.OutputStream.Close();
-            listener.Stop();
-
-            if (string.IsNullOrEmpty(code)) return false;
-
-            var tokenRequest = new FormUrlEncodedContent(new[]
+            var tokens = JsonSerializer.Deserialize<Dictionary<string, object>>(File.ReadAllText(TokenFile));
+            if (tokens != null && tokens.ContainsKey("access_token"))
             {
-                new KeyValuePair<string,string>("client_id", ClientId),
-                new KeyValuePair<string,string>("client_secret", ClientSecret),
-                new KeyValuePair<string,string>("grant_type", "authorization_code"),
-                new KeyValuePair<string,string>("code", code),
-                new KeyValuePair<string,string>("redirect_uri", RedirectUri)
-            });
-
-            var tokenResponse = await _http.PostAsync(TokenUrl, tokenRequest);
-            var tokenJson = JsonDocument.Parse(await tokenResponse.Content.ReadAsStringAsync());
-
-            if (!tokenResponse.IsSuccessStatusCode) return false;
-
-            AccessToken = tokenJson.RootElement.GetProperty("access_token").GetString();
-            RefreshToken = tokenJson.RootElement.GetProperty("refresh_token").GetString();
-
-            SaveTokens();
-
-            return await LoadUserInfoAsync();
-        }
-
-        public async Task<bool> TryLoadSessionAsync()
-        {
-            if (!File.Exists(TokenFile)) return false;
-
-            var json = await File.ReadAllTextAsync(TokenFile);
-            var tokens = JsonDocument.Parse(json).RootElement;
-
-            AccessToken = tokens.GetProperty("access_token").GetString();
-            RefreshToken = tokens.GetProperty("refresh_token").GetString();
-
-            // Test access token
-            if (await LoadUserInfoAsync()) return true;
-
-            // Refresh if expired
-            var body = new FormUrlEncodedContent(new[]
-            {
-                new KeyValuePair<string,string>("client_id", ClientId),
-                new KeyValuePair<string,string>("client_secret", ClientSecret),
-                new KeyValuePair<string,string>("grant_type", "refresh_token"),
-                new KeyValuePair<string,string>("refresh_token", RefreshToken)
-            });
-
-            var refreshResponse = await _http.PostAsync(TokenUrl, body);
-            var refreshJson = JsonDocument.Parse(await refreshResponse.Content.ReadAsStringAsync());
-            if (!refreshResponse.IsSuccessStatusCode) return false;
-
-            AccessToken = refreshJson.RootElement.GetProperty("access_token").GetString();
-            RefreshToken = refreshJson.RootElement.GetProperty("refresh_token").GetString();
-
-            SaveTokens();
-            return await LoadUserInfoAsync();
-        }
-
-        public async Task<bool> LoadUserInfoAsync()
-        {
-            try
-            {
-                _http.DefaultRequestHeaders.Clear();
-                _http.DefaultRequestHeaders.Add("Authorization", $"Bearer {AccessToken}");
-                var userResponse = await _http.GetStringAsync(UserUrl);
-                var userJson = JsonDocument.Parse(userResponse).RootElement;
-
-                Username = userJson.GetProperty("username").GetString();
-                string avatar = userJson.GetProperty("avatar").GetString();
-                string userId = userJson.GetProperty("id").GetString();
-
-                AvatarUrl = $"https://cdn.discordapp.com/avatars/{userId}/{avatar}.png";
-
+                _accessToken = tokens["access_token"].ToString();
                 return true;
             }
-            catch
-            {
-                return false;
-            }
+            return false;
         }
 
         public void Logout()
         {
-            AccessToken = null;
-            RefreshToken = null;
-            Username = null;
-            AvatarUrl = null;
-            if (File.Exists(TokenFile)) File.Delete(TokenFile);
+            _accessToken = null;
+            if (File.Exists(TokenFile))
+                File.Delete(TokenFile);
         }
 
-        private void SaveTokens()
+        public async Task<DiscordUser?> GetUserAsync()
         {
-            var json = JsonSerializer.Serialize(new
-            {
-                access_token = AccessToken,
-                refresh_token = RefreshToken
-            });
-            File.WriteAllText(TokenFile, json);
+            if (string.IsNullOrEmpty(_accessToken))
+                return null;
+
+            _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", _accessToken);
+            var resp = await _http.GetAsync("https://discord.com/api/users/@me");
+            if (!resp.IsSuccessStatusCode)
+                return null;
+
+            var json = await resp.Content.ReadAsStringAsync();
+            return JsonSerializer.Deserialize<DiscordUser>(json);
         }
     }
 }

@@ -1,0 +1,37 @@
+>>         code          = $Code
+>>         redirect_uri  = $redirectUri
+>>     }
+>> }
+elseif: The term 'elseif' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\David\Desktop\Project 1\AoX2> else {
+>>     Write-Host "⚠️ Provide either -Code <auth_code> (first login) OR -Refresh (use saved refresh_token)." -ForegroundColor Yellow
+>>     exit 1
+>> }
+else: The term 'else' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\David\Desktop\Project 1\AoX2>
+PS C:\Users\David\Desktop\Project 1\AoX2> # === REQUEST TOKENS ===
+PS C:\Users\David\Desktop\Project 1\AoX2> $response = Invoke-RestMethod -Method Post -Uri "https://discord.com/api/oauth2/token" `
+>>     -ContentType "application/x-www-form-urlencoded" -Body $body
+Invoke-RestMethod:
+{
+  "error": "invalid_grant",
+  "error_description": "Invalid \u0022code\u0022 in request."
+}
+PS C:\Users\David\Desktop\Project 1\AoX2>
+PS C:\Users\David\Desktop\Project 1\AoX2> if ($null -ne $response -and $response.PSObject.Properties.Name -contains "access_token") {
+>>     Save-Tokens $response
+>>     Save-User $response.access_token
+>> }
+✅ Tokens saved to discord_tokens.json
+👤 User info saved to discord_user.json
+PS C:\Users\David\Desktop\Project 1\AoX2> else {
+>>     Write-Host "❌ Failed: $($response.error_description)" -ForegroundColor Red
+>> }
+else: The term 'else' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\David\Desktop\Project 1\AoX2>
+
+
+

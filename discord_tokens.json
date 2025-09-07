@@ -1,0 +1,7 @@
+{
+  "token_type": "Bearer",
+  "access_token": "MTQxMDc0ODQ5OTUxOTIwOTUxMg.AbNwj0q5fnhA0MYCKxhGuMIq7dw0FG",
+  "expires_in": 604800,
+  "refresh_token": "04jtQdnnP4M1SU9E79eVqmKFu8M8Zn",
+  "scope": "identify email guilds"
+}

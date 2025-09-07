@@ -1,0 +1,26 @@
+{
+  "id": "221913832765784064",
+  "username": ".defend",
+  "avatar": "8241de99636195c3d926d0269e555c24",
+  "discriminator": "0",
+  "public_flags": 0,
+  "flags": 0,
+  "banner": "a_81e4fc855628f0c9edcc72c348e8a7a5",
+  "accent_color": 16777215,
+  "global_name": "Defend",
+  "avatar_decoration_data": {
+    "asset": "a_49c479e15533fb4c02eb320c9c137433",
+    "sku_id": "1228246010116050965",
+    "expires_at": null
+  },
+  "collectibles": null,
+  "display_name_styles": null,
+  "banner_color": "#ffffff",
+  "clan": null,
+  "primary_guild": null,
+  "mfa_enabled": true,
+  "locale": "en-GB",
+  "premium_type": 2,
+  "email": "david.innes@outlook.com",
+  "verified": true
+}

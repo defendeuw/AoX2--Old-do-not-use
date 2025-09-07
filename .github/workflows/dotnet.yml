@@ -1,32 +1,33 @@
-name: .NET Build
+name: Build AoX2
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "codex/work" ]
   pull_request:
     branches: [ "main" ]
 
 jobs:
-  build:
+  dotnet-client:
+    name: .NET Client Build
     runs-on: windows-latest
-
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup .NET 8
-        uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - run: dotnet restore AoXClient\AoXClient.csproj
+      - run: dotnet build AoXClient\AoXClient.csproj -c Release
 
-- name: Install WinForms workload
-  run: dotnet workload install windowsdesktop
-
-      - name: Restore dependencies
-        run: dotnet restore AoXClient
-
-      - name: Build
-        run: dotnet build AoXClient --configuration Release --no-restore
-
-      - name: Publish artifact
-        run: dotnet publish AoXClient -c Release -o out
-
+  go-relay:
+    name: Go Relay Build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go-version: [ '1.22.x', '1.23.x' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+      - run: go build ./server/relay/...
+      - run: go test ./server/relay/...

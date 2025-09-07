@@ -29,3 +29,4 @@ jobs:
 
       - name: Publish artifact
         run: dotnet publish AoXClient -c Release -o out
+

@@ -6,7 +6,7 @@ namespace AoXClient.UI.Forms
 {
     public class ShellForm : Form
     {
-        private Panel navPanel;
+        private FlowLayoutPanel navPanel;
         private Panel contentPanel;
 
         public ShellForm()
@@ -15,29 +15,47 @@ namespace AoXClient.UI.Forms
             Width = 800;
             Height = 600;
 
-            navPanel = new Panel { Dock = DockStyle.Left, Width = 150 };
+            navPanel = new FlowLayoutPanel { 
+                Dock = DockStyle.Left, 
+                Width = 150, 
+                FlowDirection = FlowDirection.TopDown, 
+                WrapContents = false 
+            };
             contentPanel = new Panel { Dock = DockStyle.Fill };
 
             Controls.Add(contentPanel);
             Controls.Add(navPanel);
 
-            AddNavButton("Home", new HomePanel());
-            AddNavButton("Connect", new ConnectPanel());
-            AddNavButton("Presence", new PresencePanel());
-            AddNavButton("Profile", new ProfilePanel());
-            AddNavButton("Settings", new SettingsPanel());
+            // Create panels
+            var homePanel = new HomePanel();
+            var connectPanel = new ConnectPanel();
+            var presencePanel = new PresencePanel();
+            var profilePanel = new ProfilePanel();
+            var settingsPanel = new SettingsPanel();
+
+            // Add nav buttons
+            AddNavButton("Home", homePanel);
+            AddNavButton("Connect", connectPanel);
+            AddNavButton("Presence", presencePanel);
+            AddNavButton("Profile", profilePanel);
+            AddNavButton("Settings", settingsPanel);
+
+            // Show default panel
+            ShowPanel(homePanel);
         }
 
         private void AddNavButton(string text, Control panel)
         {
-            var btn = new Button { Text = text, Dock = DockStyle.Top, Height = 40 };
-            btn.Click += (s, e) =>
-            {
-                contentPanel.Controls.Clear();
-                contentPanel.Controls.Add(panel);
-                panel.Dock = DockStyle.Fill;
-            };
+            var btn = new Button { Text = text, Width = 130, Height = 40, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+            btn.Click += (s, e) => ShowPanel(panel);
             navPanel.Controls.Add(btn);
+        }
+
+        private void ShowPanel(Control panel)
+        {
+            contentPanel.Controls.Clear();
+            contentPanel.Controls.Add(panel);
+            panel.Dock = DockStyle.Fill;
         }
     }
 }

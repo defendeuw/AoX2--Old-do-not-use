@@ -1,9 +1,5 @@
 using System;
-using System.Diagnostics;
 using System.Drawing;
-using System.IO;
-using System.Net.Http;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using AoXClient.Services;
 
@@ -18,37 +14,23 @@ namespace AoXClient.UI.Forms.Panels
 
         public ConnectPanel()
         {
-            // Login button
-            loginButton = new Button {
-                Text = "Login with Discord",
-                Dock = DockStyle.Top,
-                Height = 40
-            };
-            loginButton.Click += async (s, e) => await Login();
+            Dock = DockStyle.Fill;
 
-            // Logout button
-            logoutButton = new Button {
-                Text = "Logout",
-                Dock = DockStyle.Top,
-                Height = 40,
-                Visible = false
-            };
-            logoutButton.Click += (s, e) => Logout();
+            loginButton = new Button { Text = "Login with Discord", Dock = DockStyle.Top, Height = 40 };
+            logoutButton = new Button { Text = "Logout", Dock = DockStyle.Top, Height = 40, Visible = false };
+            avatarBox = new PictureBox { Size = new Size(64, 64), Dock = DockStyle.Top, SizeMode = PictureBoxSizeMode.Zoom };
+            nameLabel = new Label { Dock = DockStyle.Top, Height = 30, TextAlign = ContentAlignment.MiddleCenter };
 
-            // Avatar box
-            avatarBox = new PictureBox {
-                Size = new Size(128, 128),
-                SizeMode = PictureBoxSizeMode.StretchImage,
-                Dock = DockStyle.Top,
-                Visible = false
+            loginButton.Click += async (s, e) =>
+            {
+                await DiscordAuthService.Instance.LoginAsync();
+                LoadUser();
             };
 
-            // Name label
-            nameLabel = new Label {
-                Text = "Not logged in",
-                Dock = DockStyle.Top,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Height = 30
+            logoutButton.Click += (s, e) =>
+            {
+                DiscordAuthService.Instance.Logout();
+                LoadUser();
             };
 
             Controls.Add(nameLabel);
@@ -56,53 +38,25 @@ namespace AoXClient.UI.Forms.Panels
             Controls.Add(logoutButton);
             Controls.Add(loginButton);
 
-            LoadState();
+            LoadUser();
         }
 
-        private async Task Login()
+        private async void LoadUser()
         {
-            var authUrl = DiscordAuthService.Instance.GetAuthorizationUrl();
-            Process.Start(new ProcessStartInfo(authUrl) { UseShellExecute = true });
-
-            MessageBox.Show("After logging in through the browser, refresh tokens using the PowerShell script.", 
-                "Login Flow", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            await Task.Delay(1000);
-            LoadState();
-        }
-
-        private void Logout()
-        {
-            DiscordAuthService.Instance.ClearTokens();
-            nameLabel.Text = "Not logged in";
-            avatarBox.Visible = false;
-            logoutButton.Visible = false;
-            loginButton.Visible = true;
-        }
-
-        private async void LoadState()
-        {
-            var user = await DiscordAuthService.Instance.GetCurrentUser();
+            var user = await DiscordAuthService.Instance.GetUserAsync();
             if (user != null)
             {
-                nameLabel.Text = $"{user.Username}#{user.Discriminator}";
-                if (!string.IsNullOrEmpty(user.AvatarUrl))
-                {
-                    using var http = new HttpClient();
-                    var bytes = await http.GetByteArrayAsync(user.AvatarUrl);
-                    using var ms = new MemoryStream(bytes);
-                    avatarBox.Image = Image.FromStream(ms);
-                    avatarBox.Visible = true;
-                }
                 loginButton.Visible = false;
                 logoutButton.Visible = true;
+                nameLabel.Text = user.username;
+                avatarBox.ImageLocation = user.avatar_url;
             }
             else
             {
-                nameLabel.Text = "Not logged in";
-                avatarBox.Visible = false;
                 loginButton.Visible = true;
                 logoutButton.Visible = false;
+                nameLabel.Text = "Not logged in";
+                avatarBox.Image = null;
             }
         }
     }

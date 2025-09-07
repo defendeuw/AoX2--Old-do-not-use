@@ -1,0 +1,52 @@
+name: release-windows
+
+on:
+  push:
+    tags:
+      - "v*"
+      - "codex-*"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Compute versions
+        shell: pwsh
+        run: |
+          $env:AOX_VERSION = "${{ github.ref_name }}"
+          echo "AOX_VERSION=$env:AOX_VERSION" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Publish (self-contained, single file)
+        shell: pwsh
+        run: pwsh -ExecutionPolicy Bypass -File .\build\win-publish.ps1
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: "AoX2-${{ env.AOX_VERSION }}-win-x64"
+          path: out\AoX2-*-win-x64.zip
+
+  release:
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: "AoX2-${{ github.ref_name }}-win-x64"
+          path: out
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "AoX2 ${{ github.ref_name }}"
+          files: out\AoX2-*-win-x64.zip
+          draft: false
+          prerelease: ${{ startsWith(github.ref_name,'codex-') }}

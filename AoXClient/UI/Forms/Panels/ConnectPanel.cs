@@ -5,61 +5,37 @@ using AoXClient.Services;
 
 namespace AoXClient.UI.Forms.Panels
 {
-    public class ConnectPanel : UserControl
+    public partial class ConnectPanel : UserControl
     {
-        private Button loginButton;
-        private Button logoutButton;
-        private PictureBox avatarBox;
-        private Label nameLabel;
+        private readonly Button _loginButton;
+        private readonly Label _statusLabel;
+        private readonly PictureBox _avatarBox;
 
         public ConnectPanel()
         {
-            loginButton = new Button { Text = "Login with Discord", Dock = DockStyle.Top, Height = 40 };
-            logoutButton = new Button { Text = "Logout", Dock = DockStyle.Top, Height = 40, Visible = false };
-            avatarBox = new PictureBox { Size = new Size(64, 64), Dock = DockStyle.Top, SizeMode = PictureBoxSizeMode.Zoom, Visible = false };
-            nameLabel = new Label { Text = "Not logged in", Dock = DockStyle.Top, TextAlign = ContentAlignment.MiddleCenter };
+            _loginButton = new Button { Text = "Login with Discord", Dock = DockStyle.Top, Height = 40 };
+            _statusLabel = new Label { Text = "Not logged in", Dock = DockStyle.Top, Height = 20, TextAlign = ContentAlignment.MiddleCenter };
+            _avatarBox = new PictureBox { Dock = DockStyle.Top, Height = 80, SizeMode = PictureBoxSizeMode.Zoom };
 
-            loginButton.Click += async (s, e) =>
+            Controls.Add(_avatarBox);
+            Controls.Add(_statusLabel);
+            Controls.Add(_loginButton);
+
+            _loginButton.Click += async (s, e) =>
             {
-                await DiscordAuthService.Instance.LoginAsync();
-                if (await DiscordAuthService.Instance.LoadUserAsync())
-                    RefreshUI();
-            };
-
-            logoutButton.Click += (s, e) =>
-            {
-                DiscordAuthService.Instance.Logout();
-                RefreshUI();
-            };
-
-            Controls.Add(nameLabel);
-            Controls.Add(avatarBox);
-            Controls.Add(logoutButton);
-            Controls.Add(loginButton);
-        }
-
-        private void RefreshUI()
-        {
-            if (!string.IsNullOrEmpty(DiscordAuthService.Instance.Username))
-            {
-                loginButton.Visible = false;
-                logoutButton.Visible = true;
-                avatarBox.Visible = true;
-                nameLabel.Text = DiscordAuthService.Instance.Username;
-
-                if (!string.IsNullOrEmpty(DiscordAuthService.Instance.AvatarUrl))
+                var success = await DiscordAuthService.Instance.LoginAsync();
+                if (success)
                 {
-                    try { avatarBox.Load(DiscordAuthService.Instance.AvatarUrl); }
-                    catch { }
+                    _statusLabel.Text = DiscordAuthService.Instance.GetUsername();
+                    var avatar = DiscordAuthService.Instance.GetAvatarUrl();
+                    if (!string.IsNullOrEmpty(avatar))
+                        _avatarBox.Load(avatar);
                 }
-            }
-            else
-            {
-                loginButton.Visible = true;
-                logoutButton.Visible = false;
-                avatarBox.Visible = false;
-                nameLabel.Text = "Not logged in";
-            }
+                else
+                {
+                    _statusLabel.Text = "Login failed";
+                }
+            };
         }
     }
 }

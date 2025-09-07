@@ -16,7 +16,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - run: dotnet restore AoXClient\AoXClient.csproj
-      - run: dotnet build AoXClient\AoXClient.csproj -c Release
+      - run: dotnet publish AoXClient\AoXClient.csproj -c Release -r win-x64 --self-contained false -o publish/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AoX2-Client
+          path: publish/
 
   go-relay:
     name: Go Relay Build
@@ -29,5 +33,9 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.go-version }}
-      - run: go build ./server/relay/...
+      - run: go build -o relay ./server/relay/...
       - run: go test ./server/relay/...
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AoX2-Relay
+          path: relay

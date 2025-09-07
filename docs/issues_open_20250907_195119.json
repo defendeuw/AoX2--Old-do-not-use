@@ -1,0 +1,703 @@
+[
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T13:12:58Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 27,
+    "state": "OPEN",
+    "title": "Phase 2.8 ÔÇô Add Tray Integration",
+    "updatedAt": "2025-09-07T13:12:58Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/27"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T13:12:57Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 26,
+    "state": "OPEN",
+    "title": "Phase 2.7 ÔÇô Implement Animations",
+    "updatedAt": "2025-09-07T13:12:57Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/26"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T13:12:56Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 25,
+    "state": "OPEN",
+    "title": "Phase 2.6 ÔÇô Build Settings Tab",
+    "updatedAt": "2025-09-07T13:12:56Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/25"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T13:12:55Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 24,
+    "state": "OPEN",
+    "title": "Phase 2.5 ÔÇô Build Profile Tab",
+    "updatedAt": "2025-09-07T13:12:55Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/24"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T13:12:54Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 23,
+    "state": "OPEN",
+    "title": "Phase 2.4 ÔÇô Build Presence Tab",
+    "updatedAt": "2025-09-07T13:12:54Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/23"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T13:12:52Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 21,
+    "state": "OPEN",
+    "title": "Phase 2.2 ÔÇô Build Home Tab",
+    "updatedAt": "2025-09-07T13:12:52Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/21"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T13:12:51Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 20,
+    "state": "OPEN",
+    "title": "Phase 2.1 ÔÇô Implement Left Navigation Shell",
+    "updatedAt": "2025-09-07T13:12:51Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/20"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:54:37Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsxg",
+        "name": "priority:p2",
+        "description": "Important, but later",
+        "color": "7f7f7f"
+      }
+    ],
+    "number": 19,
+    "state": "OPEN",
+    "title": "Phase 2: Tray Integration",
+    "updatedAt": "2025-09-07T03:54:37Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/19"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:54:36Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsxg",
+        "name": "priority:p2",
+        "description": "Important, but later",
+        "color": "7f7f7f"
+      }
+    ],
+    "number": 18,
+    "state": "OPEN",
+    "title": "Phase 2: Rank/ELO Scaffolding",
+    "updatedAt": "2025-09-07T03:54:36Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/18"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:54:35Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 17,
+    "state": "OPEN",
+    "title": "Phase 2: Ping & VPS Latency Display",
+    "updatedAt": "2025-09-07T03:54:35Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/17"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:54:34Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 16,
+    "state": "OPEN",
+    "title": "Phase 2: Connect Button + Animations",
+    "updatedAt": "2025-09-07T03:54:34Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/16"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:54:32Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 14,
+    "state": "OPEN",
+    "title": "Phase 2: Discord Auth + Guest Profile",
+    "updatedAt": "2025-09-07T03:54:32Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/14"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:54:30Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsWw",
+        "name": "phase:2-ui",
+        "description": "New client UI",
+        "color": "ff7f0e"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 13,
+    "state": "OPEN",
+    "title": "Phase 2: UI Shell & Navigation",
+    "updatedAt": "2025-09-07T03:54:30Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/13"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:47:53Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsRQ",
+        "name": "phase:1-ci",
+        "description": "Repo hygiene & CI",
+        "color": "1f77b4"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 12,
+    "state": "OPEN",
+    "title": "Phase 1: Branch protections",
+    "updatedAt": "2025-09-07T03:47:53Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/12"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:47:52Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsRQ",
+        "name": "phase:1-ci",
+        "description": "Repo hygiene & CI",
+        "color": "1f77b4"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 11,
+    "state": "OPEN",
+    "title": "Phase 1: Repo labels seeded",
+    "updatedAt": "2025-09-07T03:47:52Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/11"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:47:51Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsRQ",
+        "name": "phase:1-ci",
+        "description": "Repo hygiene & CI",
+        "color": "1f77b4"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhs7w",
+        "name": "ci",
+        "description": "CI / automation related",
+        "color": "ededed"
+      }
+    ],
+    "number": 10,
+    "state": "OPEN",
+    "title": "Phase 1: CI workflows passing",
+    "updatedAt": "2025-09-07T03:47:51Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/10"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:46:04Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsRQ",
+        "name": "phase:1-ci",
+        "description": "Repo hygiene & CI",
+        "color": "1f77b4"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 9,
+    "state": "OPEN",
+    "title": "Phase 1: Branch protections",
+    "updatedAt": "2025-09-07T03:46:04Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/9"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:46:03Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsRQ",
+        "name": "phase:1-ci",
+        "description": "Repo hygiene & CI",
+        "color": "1f77b4"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      }
+    ],
+    "number": 8,
+    "state": "OPEN",
+    "title": "Phase 1: Repo labels seeded",
+    "updatedAt": "2025-09-07T03:46:03Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/8"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:46:02Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhsRQ",
+        "name": "phase:1-ci",
+        "description": "Repo hygiene & CI",
+        "color": "1f77b4"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhswA",
+        "name": "priority:p1",
+        "description": "Must-do now",
+        "color": "e377c2"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqhs7w",
+        "name": "ci",
+        "description": "CI / automation related",
+        "color": "ededed"
+      }
+    ],
+    "number": 7,
+    "state": "OPEN",
+    "title": "Phase 1: CI workflows passing",
+    "updatedAt": "2025-09-07T03:46:02Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/7"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:35:02Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ2Q",
+        "name": "phase",
+        "description": "Phase",
+        "color": "3e4a3f"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKDQ",
+        "name": "priority/P2",
+        "description": "Priority P2",
+        "color": "fbca04"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKwQ",
+        "name": "release",
+        "description": "Release",
+        "color": "8ed4ff"
+      }
+    ],
+    "number": 6,
+    "state": "OPEN",
+    "title": "Phase 6 ÔÇö Packaging & Release",
+    "updatedAt": "2025-09-07T03:35:02Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/6"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:35:01Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ2Q",
+        "name": "phase",
+        "description": "Phase",
+        "color": "3e4a3f"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKDQ",
+        "name": "priority/P2",
+        "description": "Priority P2",
+        "color": "fbca04"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKWw",
+        "name": "backend",
+        "description": "Backend",
+        "color": "5319e7"
+      }
+    ],
+    "number": 5,
+    "state": "OPEN",
+    "title": "Phase 5 ÔÇö Leaderboard API + Storage",
+    "updatedAt": "2025-09-07T03:35:01Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/5"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:34:59Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ2Q",
+        "name": "phase",
+        "description": "Phase",
+        "color": "3e4a3f"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKDQ",
+        "name": "priority/P2",
+        "description": "Priority P2",
+        "color": "fbca04"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKmg",
+        "name": "observability",
+        "description": "Observability",
+        "color": "c2e0c6"
+      }
+    ],
+    "number": 4,
+    "state": "OPEN",
+    "title": "Phase 4 ÔÇö Presence & Telemetry",
+    "updatedAt": "2025-09-07T03:34:59Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/4"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:34:58Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ2Q",
+        "name": "phase",
+        "description": "Phase",
+        "color": "3e4a3f"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ9A",
+        "name": "priority/P1",
+        "description": "Priority P1",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKWw",
+        "name": "backend",
+        "description": "Backend",
+        "color": "5319e7"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKdQ",
+        "name": "network",
+        "description": "Network",
+        "color": "0e8a16"
+      }
+    ],
+    "number": 3,
+    "state": "OPEN",
+    "title": "Phase 3 ÔÇö Relay Gateway + Tunnel",
+    "updatedAt": "2025-09-07T03:34:58Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/3"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:34:56Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ2Q",
+        "name": "phase",
+        "description": "Phase",
+        "color": "3e4a3f"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ9A",
+        "name": "priority/P1",
+        "description": "Priority P1",
+        "color": "d73a4a"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgKMw",
+        "name": "ui",
+        "description": "UI / frontend related",
+        "color": "c5def5"
+      }
+    ],
+    "number": 2,
+    "state": "OPEN",
+    "title": "Phase 2 ÔÇö New Client UI",
+    "updatedAt": "2025-09-07T03:34:56Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/2"
+  },
+  {
+    "assignees": [],
+    "createdAt": "2025-09-07T03:34:55Z",
+    "labels": [
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ2Q",
+        "name": "phase",
+        "description": "Phase",
+        "color": "3e4a3f"
+      },
+      {
+        "id": "LA_kwDOPrNMw88AAAACJqgJ9A",
+        "name": "priority/P1",
+        "description": "Priority P1",
+        "color": "d73a4a"
+      }
+    ],
+    "number": 1,
+    "state": "OPEN",
+    "title": "Phase 1 ÔÇö Repo hygiene & CI",
+    "updatedAt": "2025-09-07T03:34:55Z",
+    "url": "https://github.com/defendeuw/AoX2/issues/1"
+  }
+]

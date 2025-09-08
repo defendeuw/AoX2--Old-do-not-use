@@ -1,0 +1,2 @@
+C:\Users\David\Desktop\Project 1\AoX2\publish-win-x64\AoXHost.pdb
+C:\Users\David\Desktop\Project 1\AoX2\publish-win-x64\AoXHost.exe

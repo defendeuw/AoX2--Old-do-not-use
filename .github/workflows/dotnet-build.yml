@@ -1,0 +1,25 @@
+name: .NET Build
+on:
+  push:
+    branches: [ main, codex/work, rescue/now ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore ./AoXClient/AoXClient.csproj
+      - name: Build
+        run: dotnet build ./AoXClient/AoXClient.csproj -c Release --no-restore
+      - name: Publish (win-x64)
+        run: dotnet publish ./AoXClient/AoXClient.csproj -c Release -r win-x64 -p:PublishSingleFile=true --self-contained false -o out/win-x64
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AoXClient-win-x64
+          path: out/win-x64/**

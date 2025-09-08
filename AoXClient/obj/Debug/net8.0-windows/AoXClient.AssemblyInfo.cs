@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AoXClient")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a8ac7310e31362156873bac871154e34080bdc84")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+60df2a9e788d0ff2370143768713674906bc617b")]
 [assembly: System.Reflection.AssemblyProductAttribute("AoXClient")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AoXClient")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

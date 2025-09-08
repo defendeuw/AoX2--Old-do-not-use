@@ -1,9 +1,26 @@
+# build outputs
 bin/
 obj/
+.vs/
 *.user
-*.suo
-*.bak
-*.orig
-*.tmp
-.vscode/
-*.nupkg
+*.rsuser
+
+# local secrets
+appsettings.local
+appsettings.*.local.json
+*.Secrets.json
+
+bin/
+obj/
+.vs/
+*.user
+*.rsuser
+
+# local publish/output folders
+AoXRun-Codex/
+out/
+
+# local secrets
+appsettings.local
+appsettings.*.local.json
+*.Secrets.json

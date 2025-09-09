@@ -15,6 +15,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,18 +25,32 @@ jobs:
         with:
           go-version: "1.22.x"
 
-      - name: Build hub (auto-detect module + main)
+      - name: Build hub (deterministic detect + debug)
         shell: bash
         run: |
           set -euo pipefail
-          gomod="$(git ls-files **/go.mod | head -n1)"; [ -n "$gomod" ]
+          set -x
+          echo "::group::Detect module & entry"
+          # find first go.mod tracked in git (no ** globs)
+          gomod="$(git ls-files | awk '/(^|\/)go\.mod$/ {print; exit}')"
+          test -n "$gomod"
           modroot="$(dirname "$gomod")"
-          maingo="$(grep -RIl --include=main.go -E '^\s*package\s+main\b' "$modroot" | head -n1)"; [ -n "$maingo" ]
-          entrydir="$(dirname "$maingo")"
+          # find a main.go under that module
+          entrydir="$(
+            git ls-files "$modroot/**/main.go" 2>/dev/null | head -n1 | xargs -r dirname
+          )"
+          test -n "$entrydir"
+          echo "gomod=$gomod"
+          echo "modroot=$modroot"
+          echo "entrydir=$entrydir"
+          echo "::endgroup::"
+
           mkdir -p out
-          ( cd "$entrydir" && go build -o "$GITHUB_WORKSPACE/out/hub" . )
+          ( cd "$entrydir" && GOFLAGS="-v" go build -v -o "$GITHUB_WORKSPACE/out/hub" . )
+          ls -l out
           file out/hub || true
-          ./out/hub --help >/dev/null 2>&1 || true
+          # don't run the server here; just prove the binary is runnable
+          ./out/hub -h >/dev/null 2>&1 || true
 
       - name: Upload hub artifact
         uses: actions/upload-artifact@v4

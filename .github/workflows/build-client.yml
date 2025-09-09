@@ -1,0 +1,52 @@
+name: build-client
+on:
+  push:
+    branches: [ main, codex/*, rescue/* ]
+    paths:
+      - "AoXClient/**"
+      - ".github/workflows/build-client.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "AoXClient/**"
+      - ".github/workflows/build-client.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find client project
+        id: detect
+        shell: bash
+        run: |
+          set -euo pipefail
+          proj="$(git ls-files 'AoXClient/*.csproj' | head -n1 || true)"
+          if [ -n "$proj" ]; then
+            echo "found=true"  >> $GITHUB_OUTPUT
+            echo "proj=$proj" >> $GITHUB_OUTPUT
+          else
+            echo "found=false" >> $GITHUB_OUTPUT
+          fi
+
+      - uses: actions/setup-dotnet@v4
+        if: steps.detect.outputs.found == 'true'
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        if: steps.detect.outputs.found == 'true'
+        run: dotnet restore "${{ steps.detect.outputs.proj }}"
+
+      - name: Build (Release)
+        if: steps.detect.outputs.found == 'true'
+        run: dotnet build "${{ steps.detect.outputs.proj }}" -c Release -o AoXClient/publish --no-restore
+
+      - name: Upload artifact
+        if: steps.detect.outputs.found == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: AoXClient
+          path: AoXClient/publish

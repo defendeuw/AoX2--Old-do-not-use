@@ -1,0 +1,44 @@
+name: Go Relay Build
+on:
+  push:
+    branches: [ main, codex/*, rescue/* ]
+    paths:
+      - "**/*.go"
+      - ".github/workflows/go-relay-build.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "**/*.go"
+      - ".github/workflows/go-relay-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+
+      - name: Build hub (auto-detect module + main)
+        shell: bash
+        run: |
+          set -euo pipefail
+          gomod="$(git ls-files **/go.mod | head -n1)"; [ -n "$gomod" ]
+          modroot="$(dirname "$gomod")"
+          maingo="$(grep -RIl --include=main.go -E '^\s*package\s+main\b' "$modroot" | head -n1)"; [ -n "$maingo" ]
+          entrydir="$(dirname "$maingo")"
+          mkdir -p out
+          ( cd "$entrydir" && go build -o "$GITHUB_WORKSPACE/out/hub" . )
+          file out/hub || true
+          ./out/hub --help >/dev/null 2>&1 || true
+
+      - name: Upload hub artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hub
+          path: out/hub

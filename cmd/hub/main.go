@@ -22,7 +22,7 @@ ttlSec   := getenv("PRESENCE_TTL", "180")
 ttl, err := time.ParseDuration(ttlSec + "s")
 if err != nil { ttl = 180 * time.Second }
 
-vpnDB := getenv("VPN_DB", "/etc/aox-vpn/peers.tsv")
+vpnDB := getenv("VPN_DB", "./peers.tsv")
 vpnLookup := vpn.NewLookup(vpnDB)
 
 store := presence.NewStore(ttl)

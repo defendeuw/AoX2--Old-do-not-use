@@ -7,3 +7,15 @@ obj/
 *.tmp
 .vscode/
 *.nupkg
+bin/
+obj/
+.vs/
+out/
+publish/
+publish-*/
+AoXRun-Codex/
+*.exe
+*.pdb
+appsettings.local
+appsettings.*.local.json
+*.Secrets.json

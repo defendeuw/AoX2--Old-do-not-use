@@ -1,0 +1,15 @@
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\AoX.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\AoX.Client.AssemblyInfoInputs.cache
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\AoX.Client.AssemblyInfo.cs
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\AoX.Client.csproj.CoreCompileInputs.cache
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\AoX.Client.sourcelink.json
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\bin\Debug\net8.0-windows\win-x64\AoX.Client.exe
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\bin\Debug\net8.0-windows\win-x64\AoX.Client.deps.json
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\bin\Debug\net8.0-windows\win-x64\AoX.Client.runtimeconfig.json
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\bin\Debug\net8.0-windows\win-x64\AoX.Client.dll
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\bin\Debug\net8.0-windows\win-x64\AoX.Client.pdb
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\AoX.Client.dll
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\refint\AoX.Client.dll
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\AoX.Client.pdb
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\AoX.Client.genruntimeconfig.cache
+C:\Users\David\Desktop\Project 1\AoX2\AoX.Client\obj\Debug\net8.0-windows\win-x64\ref\AoX.Client.dll

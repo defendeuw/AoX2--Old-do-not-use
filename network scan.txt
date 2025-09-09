@@ -1,0 +1,156 @@
+# AoX2 - create a local "network document" from current findings
+$OutDir  = "C:\Users\David\Desktop\Project 1\AoX2"
+$OutFile = Join-Path $OutDir "AoX2_Network_Snapshot.md"
+
+# Ensure folder exists
+if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Path $OutDir -Force | Out-Null }
+
+# Build content
+$md = @"
+# AoX2 – Network Snapshot
+
+_Last updated: $(Get-Date -Format "yyyy-MM-dd HH:mm:ss zzz")_
+
+> This is a print-only consolidation from the VPS session. Secrets/keys are redacted.
+
+---
+
+## Host & OS
+- Hostname: **ubuntu** (VPS)
+- OS: **Ubuntu 24.04.3 LTS (Noble Numbat)**
+- Kernel: **6.8.0-79-generic**
+- CPUs: 2 vCPU (AMD EPYC-Milan), RAM ~1.8 GiB
+
+## Public Entry / Domain
+- Caddy serves **aox.217-154-63-61.nip.io** on **:80/:443**
+- Admin API: **127.0.0.1:2019** (local)
+- ACME/Cert managed by Caddy; renewal logs present
+
+## Reverse Proxy (Caddyfile)
+```caddyfile
+aox.217-154-63-61.nip.io {
+    route /aox/v1/vpn/issue* {
+        reverse_proxy 127.0.0.1:8085
+    }
+    route /aox/v1/presence/* {
+        reverse_proxy 127.0.0.1:8086
+    }
+}
+Backends / Local Listeners
+127.0.0.1:8085 → VPN issuer (systemd socket)
+
+127.0.0.1:8086 → Presence API (systemd socket)
+
+:8000 / :8001 / :8002 → Node processes (PM2 shows aox-auth targeting 8000)
+
+:9931 → vpnclient
+
+DNS: systemd-resolved + dnsmasq on 53 (loopback/bridge)
+
+WireGuard: UDP :51820
+
+UDP :9000 (dnsmasq shown as owner of fd=4; L2 hub exists as systemd svc)
+
+systemd Units (selected)
+aox-hub.service – failed (“listen tcp 127.0.0.1:8086: address already in use”)
+
+aox-l2hub.service – active (running) (AoX L2 UDP Hub, tap0 ↔ UDP/9000)
+
+aox-oauth-helper.service – active (running)
+
+aox-presence.service – active (running) with many per-connection template units failed
+
+aox-vpn-issuer.service – not-found / failed (but 127.0.0.1:8085 is listening via systemd)
+
+openvpn-server@aox-tap.service – auto-restart
+
+wg-quick@wg0.service – active (exited) (WireGuard up)
+
+caddy.service – active (running)
+
+WireGuard (wg0)
+ListenPort: 51820/udp
+
+Interface: wg0
+
+Peer:
+
+PublicKey: <redacted>
+
+AllowedIPs: 10.66.0.10/32
+
+Endpoint: 152.37.94.158:55326
+
+Keepalive: 25s
+
+Latest handshake: ~2–3 minutes prior to capture
+
+PM2 / Node (Auth)
+PM2 shows aox-auth online at times, but logs contain repeated:
+
+Error: listen EADDRINUSE: address already in use :::8000
+
+Conclusion: Port 8000 conflict (another Node process already bound)
+
+Proxy Errors Observed (Caddy → backends)
+Frequent 502 with:
+
+read tcp 127.0.0.1:PORT->127.0.0.1:8086: connection reset by peer
+
+dial tcp 127.0.0.1:8086: connect: connection refused
+
+EOF on /aox/v1/presence/list and /aox/v1/presence/announce
+
+Indicates presence backend on 8086 was either crashing, restarting, or socket-raced.
+
+Open Ports (at snapshot)
+80/tcp, 443/tcp – Caddy (public)
+
+8085/tcp (loopback) – VPN issue backend
+
+8086/tcp (loopback) – Presence backend (contended / flapping)
+
+8000, 8001, 8002/tcp – Node services
+
+9931/tcp – vpnclient
+
+51820/udp – WireGuard
+
+9000/udp – used on host (dnsmasq file descriptor noted; L2 hub present)
+
+DNS on various loopbacks/bridge (53/tcp+udp)
+
+Likely Root Causes / Next Actions
+Port 8086 contention → aox-hub fails to bind; Caddy 502s.
+
+Find the process bound to 8086 and stop/replace with the real presence backend.
+
+Port 8000 contention → aox-auth restarts (EADDRINUSE).
+
+Pick a free port or stop the other service using 8000; update PM2/systemd and Caddy if exposed.
+
+Verify aox-vpn-issuer unit name vs actual socket/provider at 127.0.0.1:8085.
+
+Keep WireGuard wg0 up; peer handshake is healthy.
+
+Quick Commands (print-only, on VPS)
+bash
+Copy code
+# Who owns the port?
+sudo lsof -iTCP:8086 -sTCP:LISTEN -nP || sudo ss -ltnp | grep ':8086'
+sudo lsof -iTCP:8000 -sTCP:LISTEN -nP || sudo ss -ltnp | grep ':8000'
+
+# Tail journals
+sudo journalctl -u aox-hub -f --no-pager
+sudo journalctl -u aox-presence -f --no-pager
+sudo journalctl -u caddy -f --no-pager
+Notes: Replace <redacted> with actual keys if you store privately. Avoid committing keys to any repo.
+"@
+
+Write the file
+$md | Out-File -FilePath $OutFile -Encoding UTF8 -Force
+
+Write-Host "Saved → $OutFile"
+
+Optional: open it
+Start-Process notepad.exe $OutFile

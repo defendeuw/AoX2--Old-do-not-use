@@ -1,0 +1,11 @@
+origin	https://github.com/defendeuw/AoX2.git (fetch)
+origin	https://github.com/defendeuw/AoX2.git (push)
+## Work/Codex...origin/Work/Codex
+?? aox2_local_scan.txt
+5eac1e8 presence: remove unused log import
+5a26cc5 hub: MVP skeleton (HTTP presence only) + systemd/Caddy + CI
+2ff65e1 ci: add placeholder workflow so PRs can merge
+eacb6c3 docs: add PLAN and NEXT_TASK; README links
+115970e ci: add .NET + Go build workflows
+1f0f1ea ci: add .NET 8 build workflow
+6ff7094 chore: fresh repo skeleton (client shell + CI)

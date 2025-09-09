@@ -1,0 +1,3 @@
+C:\Users\David\Desktop\Project 1\AoX2\out\publish\AoXClient.pdb
+C:\Users\David\Desktop\Project 1\AoX2\out\publish\appsettings.local.json
+C:\Users\David\Desktop\Project 1\AoX2\out\publish\AoXClient.exe

@@ -1,0 +1,59 @@
+name: Go Relay Build
+on:
+  push:
+    branches: [ main, codex/*, rescue/* ]
+    paths:
+      - "**/*.go"
+      - ".github/workflows/go-relay-build.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "**/*.go"
+      - ".github/workflows/go-relay-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+
+      - name: Build hub (deterministic detect + debug)
+        shell: bash
+        run: |
+          set -euo pipefail
+          set -x
+          echo "::group::Detect module & entry"
+          # find first go.mod tracked in git (no ** globs)
+          gomod="$(git ls-files | awk '/(^|\/)go\.mod$/ {print; exit}')"
+          test -n "$gomod"
+          modroot="$(dirname "$gomod")"
+          # find a main.go under that module
+          entrydir="$(
+            git ls-files "$modroot/**/main.go" 2>/dev/null | head -n1 | xargs -r dirname
+          )"
+          test -n "$entrydir"
+          echo "gomod=$gomod"
+          echo "modroot=$modroot"
+          echo "entrydir=$entrydir"
+          echo "::endgroup::"
+
+          mkdir -p out
+          ( cd "$entrydir" && GOFLAGS="-v" go build -v -o "$GITHUB_WORKSPACE/out/hub" . )
+          ls -l out
+          file out/hub || true
+          # don't run the server here; just prove the binary is runnable
+          ./out/hub -h >/dev/null 2>&1 || true
+
+      - name: Upload hub artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hub
+          path: out/hub

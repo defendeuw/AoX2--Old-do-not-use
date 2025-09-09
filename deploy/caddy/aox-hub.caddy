@@ -1,0 +1,7 @@
+# Caddy snippet to expose presence API publicly under your domain
+# Replace example.com with your domain
+aox.example.com {
+route /aox/* {
+reverse_proxy 127.0.0.1:8086
+}
+}

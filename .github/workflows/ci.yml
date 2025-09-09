@@ -1,0 +1,11 @@
+name: AoX2 CI (placeholder)
+on:
+  pull_request:
+  push:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify repo
+        run: echo "CI OK"

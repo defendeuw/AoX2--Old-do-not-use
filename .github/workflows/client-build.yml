@@ -1,4 +1,16 @@
 name: build-client
+on:
+  push:
+    branches: [ main, codex/*, rescue/* ]
+    paths:
+      - 'AoXClient/**'
+      - '.github/workflows/client-build.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'AoXClient/**'
+      - '.github/workflows/client-build.yml'
+name: build-client
 
 on:
   push:
@@ -16,3 +28,4 @@ jobs:
         run: dotnet restore .\AoX.Client\AoX.Client.csproj
       - name: Build
         run: dotnet build .\AoX.Client\AoX.Client.csproj -c Release --nologo
+

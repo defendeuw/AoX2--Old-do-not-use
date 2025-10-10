@@ -180,7 +180,7 @@ namespace AoX.Client
             {
                 if (_relay == null || !_relay.IsConnected)
                 {
-                    await ConnectToRelay();
+                    await ConnectToRelayAsync();
                 }
                 else
                 {

@@ -1,0 +1,20 @@
+{
+  "name": "aox-relay-server",
+  "version": "1.0.0",
+  "description": "AoX virtual LAN relay server with Discord auth and ranking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["aox", "relay", "vpn", "gaming"],
+  "author": "AoX Team",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.2",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "sqlite3": "^5.1.6",
+    "node-fetch": "^3.3.2"
+  }
+}

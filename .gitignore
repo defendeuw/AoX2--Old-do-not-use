@@ -7,3 +7,13 @@ obj/
 *.tmp
 .vscode/
 *.nupkg
+
+# VPS credentials (security)
+scripts/.vps-credentials
+.vps-credentials
+
+# Discord app credentials
+.discord-config
+
+# Logs directory
+logs/
